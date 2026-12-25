@@ -62,6 +62,21 @@ The app is reachable from the internet, so it was designed with the assumption t
 **Limits, honestly.** Encryption protects the stored data, not a running server that somebody controls. While a draft is being
 written, the form and the examples are sent to the Claude API. And a draft stays a draft: a person reads it, completes the marks and signs.
 
+## What went wrong, and what I changed
+
+A full review in December 2026 started the app with a fake AI and an empty database, and then did in a real browser what users do on a bad day: stop
+halfway, lose the connection, open another document too early. The server held. The interface did not:
+
+- **Half a text replaced a whole one.** When a correction was interrupted, the unfinished text was saved over the finished one, and the screen
+  said "saved". → A text counts as finished only when the server has said so; until then the old one stays. *The end of a stream is
+  information too: without it, nothing is complete.*
+- **The text landed in the wrong document.** Opening an older draft while a new one was being written mixed the two. → No other document
+  opens until the writing has ended.
+- **Old documents changed with the present.** A new council member could appear in a decision from last year. → Each record keeps its own list of
+  members. *A document remembers its own time.*
+
+Each of these is now a test: 12 in a real browser, 6 on the server, all without the AI and without real data.
+
 ## Samples
 
 | File | What it shows |
@@ -86,7 +101,7 @@ Une application web qui rédige des projets de délibérations du conseil munici
 avec ses propres mots, et l'application prépare un document Word complet, dans le style habituel de la commune. Elle n'invente rien : ce qui
 manque est marqué « À COMPLÉTER », une référence juridique incertaine « À VÉRIFIER ». L'en-tête, les présences et le bloc de signature sont
 produits par le programme, pas par l'IA. Les données enregistrées sont chiffrées avec une clé que seul l'utilisateur peut ouvrir.
-Une personne relit, complète et signe.
+Une personne relit, complète et signe. Dix-huit tests, dont douze dans un vrai navigateur, vérifient notamment qu'aucun texte ne se perd en cas de coupure.
 
 ## License
 
